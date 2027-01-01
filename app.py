@@ -96,23 +96,43 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 # =====================================
-# 3. CHARGEMENT DES FICHIERS
+# 3. CHARGEMENT DES FICHIERS DEPUIS HUGGING FACE
 # =====================================
+
+from huggingface_hub import hf_hub_download
+
+REPO_ID = "aicha-max/autocompletion-wolof-lstm"
 
 @st.cache_resource
 def charger_modele():
+    chemin_modele = hf_hub_download(
+        repo_id=REPO_ID,
+        filename="modele_autocompletion_wolof.keras"
+    )
+
     return tf.keras.models.load_model(
-        "modele_autocompletion_wolof.keras"
+        chemin_modele,
+        compile=False
     )
 
 @st.cache_resource
 def charger_tokenizer():
-    with open("tokenizer_wolof.pkl", "rb") as fichier:
+    chemin_tokenizer = hf_hub_download(
+        repo_id=REPO_ID,
+        filename="tokenizer_wolof.pkl"
+    )
+
+    with open(chemin_tokenizer, "rb") as fichier:
         return pickle.load(fichier)
 
 @st.cache_resource
 def charger_parametres():
-    with open("parametres_wolof.pkl", "rb") as fichier:
+    chemin_parametres = hf_hub_download(
+        repo_id=REPO_ID,
+        filename="parametres_wolof.pkl"
+    )
+
+    with open(chemin_parametres, "rb") as fichier:
         return pickle.load(fichier)
 
 model = charger_modele()
